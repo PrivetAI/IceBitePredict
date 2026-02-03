@@ -110,11 +110,13 @@ struct HistoryDetailView: View {
                         TextEditor(text: $noteText)
                             .font(AppFonts.body())
                             .foregroundColor(AppColors.textPrimary)
-                            .scrollContentBackground(.hidden)
                             .frame(minHeight: 100)
                             .padding(12)
                             .background(AppColors.surfaceLight)
                             .cornerRadius(12)
+                            .onAppear {
+                                UITextView.appearance().backgroundColor = .clear
+                            }
                     }
                     .padding(16)
                     .cardStyle()
